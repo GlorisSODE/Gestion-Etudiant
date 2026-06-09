@@ -1,14 +1,8 @@
 <?php
-$db = new PDO(
-    'mysql:host=localhost;dbname=gestion_db',
-    'root',
-    ''
-);
-
+require_once 'config/connexion.php';
 // Récupération des étudiants
-$etudiants = $db->query("SELECT * FROM etudiants ORDER BY id DESC");
+$etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
 ?>
-
 <!DOCTYPE html>
 
 <html lang="fr">
