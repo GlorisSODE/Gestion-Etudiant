@@ -1,0 +1,78 @@
+body{
+    font-family: 'DM Sans', sans-serif;
+  background: rgb(253, 253, 255);
+  color: rgb(64, 94, 227);
+  line-height: 1.9;
+ 
+  display: flex;
+  justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+form{ 
+    display: flex;
+    flex-direction: column;
+}
+
+#div{
+    background: rgb(255, 255, 255);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+}
+
+#div1{
+    display: flex;
+    flex-direction: column;
+}
+
+#div2{
+    display: flex;
+    gap: 32px;
+}
+
+#div2 input{
+    flex: 1;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="textarea"]{
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+input[type="date"] {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+   
+}
+
+input[type="submit"] {
+    padding: 10px;
+    background-color: rgb(64, 94, 227);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #404140;
+}
+h1{
+    text-align: center;
+    color: rgb(64, 94, 227);
+    margin-bottom: 20px;
+}
