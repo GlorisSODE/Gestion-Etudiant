@@ -1,10 +1,10 @@
 <?php
-require_once 'config/connexion.php';
+require_once __DIR__ . '/connexion.php';
 // Vérifier que le formulaire a été soumis
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $requete = $db->prepare("
-        INSERT INTO etudiants
+        INSERT INTO etudiant
         (nom, prenom, telephone, date_naissance, commentaire)
         VALUES
         (?, ?, ?, ?, ?)
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_POST['commentaire']
     ]);
 
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 ?>

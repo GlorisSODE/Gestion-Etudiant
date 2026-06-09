@@ -10,49 +10,65 @@ $etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des étudiants</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
 
 <section id="div">
 
-```
 <h1>Formulaire</h1>
 
-<form action="traitement.php" method="POST">
+<form id="student-form" action="config/traitement.php" method="POST" novalidate>
 
     <div id="div1">
-        <input type="text"
-               name="nom"
-               placeholder="Nom"
-               required>
+        <div class="field-group">
+            <input type="text"
+                   id="nom"
+                   name="nom"
+                   placeholder="Nom"
+                   required>
+            <div class="error-message" id="error-nom"></div>
+        </div>
 
-        <input type="text"
-               name="prenom"
-               placeholder="Prénom"
-               required>
+        <div class="field-group">
+            <input type="text"
+                   id="prenom"
+                   name="prenom"
+                   placeholder="Prénom"
+                   required>
+            <div class="error-message" id="error-prenom"></div>
+        </div>
     </div>
 
     <div id="div2">
-        <input type="tel"
-               name="telephone"
-               pattern="[0-9]{10}"
-               placeholder="0155467890"
-               required>
+        <div class="field-group">
+            <input type="tel"
+                   id="telephone"
+                   name="telephone"
+                   pattern="[0-9]{10}"
+                   placeholder="0155467890"
+                   required>
+            <div class="error-message" id="error-telephone"></div>
+        </div>
 
-        <input type="date"
-               name="date_naissance"
-               required>
+        <div class="field-group">
+            <input type="date"
+                   id="date_naissance"
+                   name="date_naissance"
+                   required>
+            <div class="error-message" id="error-date_naissance"></div>
+        </div>
     </div>
 
 <textarea
+    id="commentaire"
     name="commentaire"
     rows="5"
     cols="44"
     style="resize:none;"
-    placeholder="Dire quelque chose">
-</textarea>
+    placeholder="Dire quelque chose"></textarea>
+<div class="error-message" id="error-commentaire"></div>
 
     <br>
 
@@ -61,7 +77,6 @@ $etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
            value="Envoyer">
 
 </form>
-```
 
 </section>
 
@@ -71,7 +86,6 @@ $etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
 
 <table border="1" cellpadding="10">
 
-```
 <tr>
     <th>ID</th>
     <th>Nom</th>
@@ -100,7 +114,7 @@ $etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
 
         <td>
 
-            <a href="modifier.php?id=<?= $etudiant['id']; ?>">
+            <a href="modification.php?id=<?= $etudiant['id']; ?>">
                 Modifier
             </a>
 
@@ -116,9 +130,9 @@ $etudiants = $db->query("SELECT * FROM etudiant ORDER BY id DESC");
     </tr>
 
 <?php endwhile; ?>
-```
 
 </table>
 
+<script src="assets/script.js"></script>
 </body>
 </html>
